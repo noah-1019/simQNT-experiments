@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=simqnt_setup                      # the name of your job
-#SBATCH --output=/scratch/njp257/simQNT.jl/hpc/logs/%x_%j.txt   # output and errors (%j = job id)
-#SBATCH --chdir=/scratch/njp257/simQNT.jl            # repo root: everything runs with --project=experiments
+#SBATCH --output=/scratch/njp257/simQNT-experiments/hpc/logs/%x_%j.txt   # output and errors (%j = job id)
+#SBATCH --chdir=/scratch/njp257/simQNT-experiments            # repo root: everything runs with --project=experiments
 
 # Installs and precompiles the package and the experiments environment once, so the 18 array
 # tasks do not all precompile the same depot at the same time. Precompiling simQNT's stack
@@ -19,7 +19,7 @@ module load julia
 julia --version
 
 export JULIA_NUM_PRECOMPILE_TASKS=$SLURM_CPUS_PER_TASK
-julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+# (the package itself is a dependency of the experiments environment, so instantiating it installs simQNT)
 julia --project=experiments -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
 
 srun date

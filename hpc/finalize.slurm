@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=simqnt_finalize                   # the name of your job
-#SBATCH --output=/scratch/njp257/simQNT.jl/hpc/logs/%x_%j.txt   # output and errors (%j = job id)
-#SBATCH --chdir=/scratch/njp257/simQNT.jl            # repo root
+#SBATCH --output=/scratch/njp257/simQNT-experiments/hpc/logs/%x_%j.txt   # output and errors (%j = job id)
+#SBATCH --chdir=/scratch/njp257/simQNT-experiments            # repo root
 
 # Merges experiments/results/hpc/scaling_*.csv into experiments/results/scaling.csv and draws
 # every figure (plot_all). Reading CSVs and plotting only: a few minutes, mostly CairoMakie's

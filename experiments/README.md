@@ -1,8 +1,7 @@
 # Experiments
 
 The scripts and results behind the paper. The full guide, with a table that maps each experiment to
-its script, result file and figure, is in the documentation under "Reproducing the paper"
-(`docs/src/reproducing.md`).
+its script, result file and figure, is in the [README](../README.md) at the root of this repository.
 
 ```sh
 julia --project=experiments -e 'using Pkg; Pkg.instantiate()'
@@ -17,4 +16,4 @@ julia --project=experiments experiments/run_all.jl --quick     # smoke test of t
 - `common.jl` holds the topology families, draws, seeds and helpers shared by every script.
 
 `CLAUDE.md` in this folder is the set of instructions the AI worked from when it wrote and ran
-these experiments (see "How AI was used" in the documentation).
+these experiments (see "How AI was used" in the [simQNT.jl documentation](https://noah-1019.github.io/simQNT.jl/dev/ai_use/)).

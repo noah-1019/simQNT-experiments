@@ -4,7 +4,7 @@
 #   julia --project=experiments experiments/make_estimate_fixture.jl
 include(joinpath(@__DIR__, "diagnose_outliers.jl"))
 const CASES = [(:tree, 2, 10, 10, 15), (:tree, 2, 10, 10, 19), (:random_sparse, 12, 9, 10, 23), (:dumbbell, 17, 7, 100, 29)]
-fx = joinpath(@__DIR__, "..", "test", "fixtures")
+fx = joinpath(@__DIR__, "..", "..", "simQNT.jl", "test", "fixtures")   # the package's test fixtures, in a clone of simQNT.jl next to this repo
 rs = CSV.read(joinpath(DIAG, "outliers_restarts.csv"), DataFrame)
 probes, thetas, expected = NamedTuple[], NamedTuple[], NamedTuple[]
 for (family, N, r, scale, rep) in CASES

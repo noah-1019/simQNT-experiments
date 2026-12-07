@@ -3472,9 +3472,9 @@ version = "17.7.0+0"
 
 [[deps.simQNT]]
 deps = ["Clarabel", "Graphs", "JuMP", "LinearAlgebra", "Optim", "Printf", "QuantumClifford", "QuantumSavory", "Random", "Statistics"]
-path = ".."
+path = "../../simQNT.jl"
 uuid = "5d2bd784-6333-4f35-9878-452e47c88cd4"
-version = "0.2.0"
+version = "0.5.1"
 weakdeps = ["GraphMakie", "Makie"]
 
     [deps.simQNT.extensions]

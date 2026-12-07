@@ -1,0 +1,26 @@
+# TODO before release: add the Zenodo DOI, the paper's arXiv identifier, and any co-authors.
+cff-version: 1.2.0
+message: "If you use these experiments, please cite the paper, this archived version, and the simQNT.jl version it used."
+title: "simQNT experiments: the scripts and results behind the paper"
+abstract: "Experiment, plotting and cluster scripts, result CSVs and figures for the paper on optimal experiment design for unicast quantum network tomography, built on the simQNT.jl package."
+type: software
+authors:
+  - family-names: Plant
+    given-names: Noah
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/noah-1019/simQNT-experiments"
+keywords:
+  - quantum network tomography
+  - optimal experiment design
+  - quantum networks
+  - Julia
+references:
+  - type: software
+    title: "simQNT.jl"
+    authors:
+      - family-names: Plant
+        given-names: Noah
+    version: 0.5.1
+    repository-code: "https://github.com/noah-1019/simQNT.jl"
+# doi: 10.5281/zenodo.TODO

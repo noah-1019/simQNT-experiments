@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=simqnt_v04                        # the name of your job
-#SBATCH --output=/scratch/njp257/simQNT.jl/hpc/logs/%x_%A_%a.txt   # output and errors (%A = job id, %a = task)
-#SBATCH --chdir=/scratch/njp257/simQNT.jl            # repo root: everything runs with --project=experiments
+#SBATCH --output=/scratch/njp257/simQNT-experiments/hpc/logs/%x_%A_%a.txt   # output and errors (%A = job id, %a = task)
+#SBATCH --chdir=/scratch/njp257/simQNT-experiments            # repo root: everything runs with --project=experiments
 #SBATCH --array=0-17                                 # 0: Exp 0 + Exp 4 check, 1-16: one (family, noise) line each, 17: validation
 
 # One single-threaded Julia process per task; independent array tasks scale linearly.
