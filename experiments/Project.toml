@@ -9,4 +9,4 @@ Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 simQNT = "5d2bd784-6333-4f35-9878-452e47c88cd4"
 
 [sources]
-simQNT = {path = "../../simQNT.jl"}   # a clone of simQNT.jl next to this repo; see README
+simQNT = {url = "https://github.com/noah-1019/simQNT.jl", rev = "v0.5.1"}   # the released version the results were produced with (Zenodo DOI 10.5281/zenodo.24956997)

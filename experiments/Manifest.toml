@@ -3472,7 +3472,9 @@ version = "17.7.0+0"
 
 [[deps.simQNT]]
 deps = ["Clarabel", "Graphs", "JuMP", "LinearAlgebra", "Optim", "Printf", "QuantumClifford", "QuantumSavory", "Random", "Statistics"]
-path = "../../simQNT.jl"
+git-tree-sha1 = "542463c8a49053822f3a9087d10b29a092a47535"
+repo-rev = "v0.5.1"
+repo-url = "https://github.com/noah-1019/simQNT.jl"
 uuid = "5d2bd784-6333-4f35-9878-452e47c88cd4"
 version = "0.5.1"
 weakdeps = ["GraphMakie", "Makie"]

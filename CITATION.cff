@@ -22,5 +22,6 @@ references:
       - family-names: Plant
         given-names: Noah
     version: 0.5.1
+    doi: 10.5281/zenodo.24956997
     repository-code: "https://github.com/noah-1019/simQNT.jl"
 # doi: 10.5281/zenodo.TODO

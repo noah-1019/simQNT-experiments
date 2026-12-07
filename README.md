@@ -35,15 +35,18 @@ versions pinned in `experiments/Manifest.toml`. Random seeds are derived per cel
 cell's parameters, so results do not depend on thread count or run order. Julia's `hash` can change
 between Julia versions, so the CSVs are reproduced bit-for-bit only on Julia 1.12.6.
 
-The experiments environment finds simQNT.jl in a clone next to this repository:
+The experiments environment installs simQNT.jl v0.5.1 from its GitHub tag
+([Zenodo DOI 10.5281/zenodo.24956997](https://doi.org/10.5281/zenodo.24956997)), so one clone is enough:
 
 ```sh
-git clone https://github.com/noah-1019/simQNT.jl
 git clone https://github.com/noah-1019/simQNT-experiments
-cd simQNT.jl && git checkout v0.5.1 && cd ..
 cd simQNT-experiments
 julia --project=experiments -e 'using Pkg; Pkg.instantiate()'
 ```
+
+To run the experiments against a local, modified copy of the package instead, use
+`julia --project=experiments -e 'using Pkg; Pkg.develop(path = "../simQNT.jl")'` (and do not commit
+the changed Manifest).
 
 ## From committed results (minutes)
 
@@ -69,8 +72,7 @@ the pipeline runs end to end.
 `julia --project=experiments --threads=auto experiments/run_all.jl` reruns the main stages in
 order. The Euler-routing cells of Exps 5, 7b and 10 take hours each. For those, the scripts accept
 one line of the grid on the command line (one single-threaded process per line), and `--merge`
-joins the pieces. Slurm scripts for a cluster are in [`hpc/`](hpc/) (`bash hpc/submit.sh`; the
-cluster also needs the simQNT.jl clone next to this repository). Design solves have a CPU-time
+joins the pieces. Slurm scripts for a cluster are in [`hpc/`](hpc/) (`bash hpc/submit.sh`). Design solves have a CPU-time
 limit per cell. If parallel processes compete for the CPU, rerun a timed-out cell on its own before
 treating it as a real limit.
 
@@ -104,8 +106,8 @@ Other scripts and folders:
   (`validate_v04.jl`, `validate_v05.jl`). Every row has the expected value, the measured value, the
   tolerance and whether it passed.
 - `results/diagnostics/`: the diagnosis of the estimator outliers that led to v0.5.1
-  (`diagnose_outliers.jl`). `make_estimate_fixture.jl` writes test fixtures from it into the
-  simQNT.jl clone.
+  (`diagnose_outliers.jl`). `make_estimate_fixture.jl` writes test fixtures from it into a clone of
+  simQNT.jl next to this repository.
 - `results/v0.3/`, `results/v0.4/`: results of earlier versions, kept for comparison.
 - `exp7b_two_stage.csv`: the original Exp 7b run. Its seeds were hashed from the noise *object* and
   cannot be regenerated, which is why Exp 7b was rerun as `exp7b_two_stage_v051.csv` with fixed seeds.
@@ -125,8 +127,8 @@ first experiment.
 
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff). Please cite the paper, this repository and the simQNT.jl version
-it used.
+See [`CITATION.cff`](CITATION.cff). Please cite the paper, this repository, and simQNT.jl v0.5.1
+([doi:10.5281/zenodo.24956997](https://doi.org/10.5281/zenodo.24956997)).
 
 ## License
 
